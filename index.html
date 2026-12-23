@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aster Grove Café — Coffee Designed to Settle You</title>
+<meta name="description" content="Thoughtful coffee. Calming spaces. A daily ritual, elevated. Aster Grove Café, Portland OR.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <a class="logo" href="#topo" aria-label="Aster Grove Café">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 4v32M6 12l28 16M34 12L6 28M20 4l-4 6M20 4l4 6M20 36l-4-6M20 36l4-6"/></g><circle cx="20" cy="20" r="3.2" fill="currentColor"/></svg>
+    <span>ASTER GROVE <em>CAFÉ</em></span>
+  </a>
+  <button class="btn-menu" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav class="menu">
+    <a href="#menu">MENU</a>
+    <a href="#story">STORY</a>
+    <a href="#space">SPACE</a>
+    <a href="#journal">JOURNAL</a>
+    <a href="#visit">VISIT</a>
+    <a class="btn btn-oliva btn-pequeno" href="#visit">ORDER AHEAD</a>
+  </nav>
+</header>
+
+<main id="topo">
+
+  <!-- HERO — xícara girando com o movimento horizontal (efeito câmera) -->
+  <section class="hero" id="hero">
+    <div class="hero-palco" id="heroPalco">
+      <video id="cupVideo" poster="poster.jpg" muted playsinline preload="auto" aria-label="Ceramic cup of latte slowly turning on a stone pedestal"></video>
+      <div class="hero-veu"></div>
+      <div class="hero-texto">
+        <p class="hero-asterisco" aria-hidden="true">✳</p>
+        <h1>COFFEE<br><span>DESIGNED TO</span><br>SETTLE YOU</h1>
+        <p class="hero-sub">Thoughtful coffee. Calming spaces.<br>A daily ritual, elevated.</p>
+      </div>
+      <div class="hero-acoes">
+        <a class="btn btn-oliva" href="#menu">EXPLORE MENU <span>→</span></a>
+        <a class="btn btn-contorno" href="#visit">BOOK A TABLE <span>→</span></a>
+      </div>
+      <p class="hero-dica" id="heroDica">← move to turn the cup →</p>
+      <div class="hero-progresso"><span id="heroBarra"></span></div>
+    </div>
+    <div class="valores revelar">
+      <div><span class="valor-icone">🌿</span><h3>THOUGHTFUL COFFEE</h3><p>Sourced with care.<br>Brewed with intention.</p></div>
+      <div><span class="valor-icone">🪑</span><h3>CALMING SPACES</h3><p>Designed for slow moments<br>and clear minds.</p></div>
+      <div><span class="valor-icone">🍃</span><h3>NATURAL INGREDIENTS</h3><p>Simple, seasonal, and<br>beautifully made.</p></div>
+      <div><span class="valor-icone">☕</span><h3>WARM HOSPITALITY</h3><p>Genuine service that<br>makes you feel at home.</p></div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="secao story" id="story">
+    <div class="story-texto revelar">
+      <p class="rotulo">✳ OUR STORY</p>
+      <h2>ROOTED IN QUIET,<br>BREWED WITH INTENTION</h2>
+      <p>Aster Grove began with a simple wish: a room where the morning slows down. An olive tree at the center, stone under your hands, and coffee made the way a deep breath feels — unhurried, warm, and exactly enough.</p>
+      <p>Every cup is a small ceremony. Every corner, an invitation to stay a little longer.</p>
+      <a class="btn btn-oliva" href="#space">DISCOVER OUR STORY <span>→</span></a>
+    </div>
+    <figure class="story-foto revelar">
+      <img src="story.jpg" alt="Olive tree growing inside the café, stone tables and olive-green benches" loading="lazy">
+    </figure>
+  </section>
+
+  <section class="secao featured">
+    <p class="rotulo centro">✳ FEATURED OFFERINGS</p>
+    <div class="cards-4">
+      <article class="card revelar"><img src="feat-latte.jpg" alt="Aster Latte with rosetta art" loading="lazy"><h3>ASTER LATTE</h3><p>Velvety espresso with house-blend harmony.</p><div class="card-pe"><strong>$5.50</strong><a href="#visit" aria-label="Order Aster Latte">+</a></div></article>
+      <article class="card revelar"><img src="feat-pistachio.jpg" alt="Pistachio Cloud latte" loading="lazy"><h3>PISTACHIO CLOUD</h3><p>Creamy, nutty, lightly sweet. A crowd favorite.</p><div class="card-pe"><strong>$6.25</strong><a href="#visit" aria-label="Order Pistachio Cloud">+</a></div></article>
+      <article class="card revelar"><img src="feat-coldbrew.jpg" alt="Vanilla Cold Brew over ice" loading="lazy"><h3>VANILLA COLD BREW</h3><p>Smooth, refreshing, with notes of warm vanilla.</p><div class="card-pe"><strong>$5.75</strong><a href="#visit" aria-label="Order Vanilla Cold Brew">+</a></div></article>
+      <article class="card revelar"><img src="feat-croissant.jpg" alt="Almond Croissant" loading="lazy"><h3>ALMOND CROISSANT</h3><p>Buttery, crisp, and perfectly baked each morning.</p><div class="card-pe"><strong>$4.75</strong><a href="#visit" aria-label="Order Almond Croissant">+</a></div></article>
+    </div>
+    <div class="valores valores-2 revelar">
+      <div><span class="valor-icone">🌿</span><h3>THOUGHTFUL SOURCING</h3><p>We partner with growers who share our values.</p></div>
+      <div><span class="valor-icone">☕</span><h3>CRAFTED WITH CARE</h3><p>Every cup is made with intention and precision.</p></div>
+      <div><span class="valor-icone">🪑</span><h3>CALMING SPACES</h3><p>Designed to help you slow down and feel at home.</p></div>
+      <div><span class="valor-icone">🍃</span><h3>COMMUNITY FOCUSED</h3><p>We're here to serve — and give back.</p></div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="secao menu-secao" id="menu">
+    <p class="rotulo centro">✳ MENU</p>
+    <h2 class="centro">DISCOVER<br>THE MENU</h2>
+    <p class="centro sub">Curated drinks and pastries, made with care.<br>Every sip and bite, a moment of intention.</p>
+    <div class="filtros" role="tablist" aria-label="Menu filters">
+      <button class="filtro ativo" data-filtro="all">ALL</button>
+      <button class="filtro" data-filtro="coffee">COFFEE</button>
+      <button class="filtro" data-filtro="matcha">MATCHA</button>
+      <button class="filtro" data-filtro="pastries">PASTRIES</button>
+      <button class="filtro" data-filtro="pairings">PAIRINGS</button>
+      <button class="filtro" data-filtro="seasonal">SEASONAL</button>
+    </div>
+    <div class="cards-3" id="menuGrid">
+      <article class="card item" data-cat="matcha coffee seasonal"><img src="menu-verde.jpg" alt="Verde Latte" loading="lazy"><h3>VERDE LATTE</h3><p>Smooth matcha and espresso blended with oat milk and honey.</p><div class="card-pe"><strong>$6.75</strong><a href="#visit" aria-label="Order Verde Latte">+</a></div></article>
+      <article class="card item" data-cat="matcha"><img src="menu-matcha.jpg" alt="Matcha Ceremony bowl" loading="lazy"><h3>MATCHA CEREMONY</h3><p>Ceremonial-grade matcha, whisked slow. Pure and grounding.</p><div class="card-pe"><strong>$6.50</strong><a href="#visit" aria-label="Order Matcha Ceremony">+</a></div></article>
+      <article class="card item" data-cat="pastries pairings seasonal"><img src="menu-cheesecake.jpg" alt="Olive Oil Cheesecake" loading="lazy"><h3>OLIVE OIL CHEESECAKE</h3><p>Silky cheesecake with olive oil, lemon zest, and sea salt.</p><div class="card-pe"><strong>$7.25</strong><a href="#visit" aria-label="Order Olive Oil Cheesecake">+</a></div></article>
+      <article class="card item" data-cat="coffee"><img src="menu-espresso.jpg" alt="Single Origin Espresso" loading="lazy"><h3>SINGLE ORIGIN ESPRESSO</h3><p>Bright, balanced, and full of character. Always ethically sourced.</p><div class="card-pe"><strong>$3.25</strong><a href="#visit" aria-label="Order Single Origin Espresso">+</a></div></article>
+      <article class="card item" data-cat="pastries pairings"><img src="menu-roll.jpg" alt="Cardamom Morning Roll" loading="lazy"><h3>CARDAMOM MORNING ROLL</h3><p>Warm pastry with cardamom, citrus glaze, and a hint of sweetness.</p><div class="card-pe"><strong>$5.75</strong><a href="#visit" aria-label="Order Cardamom Morning Roll">+</a></div></article>
+      <article class="card item" data-cat="matcha seasonal"><img src="menu-bites.jpg" alt="Matcha Energy Bites" loading="lazy"><h3>MATCHA ENERGY BITES</h3><p>Matcha, dates, almonds, and coconut. Naturally energizing.</p><div class="card-pe"><strong>$4.75</strong><a href="#visit" aria-label="Order Matcha Energy Bites">+</a></div></article>
+    </div>
+
+    <p class="rotulo centro jornada-rotulo">OUR BREWING JOURNEY</p>
+    <div class="jornada revelar">
+      <div><span>🌿</span><h3>SOURCED</h3><p>We select seasonally and ethically sourced ingredients from trusted growers.</p></div>
+      <div><span>🫘</span><h3>ROASTED</h3><p>Small-batch roasting to highlight origin, aroma, and natural sweetness.</p></div>
+      <div><span>☕</span><h3>BREWED</h3><p>Mindful methods that bring out clarity, balance, and depth in every cup.</p></div>
+      <div><span>🤲</span><h3>SERVED</h3><p>Thoughtfully prepared and served with warmth, just for you.</p></div>
+    </div>
+  </section>
+
+  <!-- SPACE / VISIT -->
+  <section class="secao space" id="space">
+    <figure class="space-foto revelar">
+      <img src="space.jpg" alt="Curved travertine coffee bar with warm lighting and olive tree" loading="lazy">
+    </figure>
+    <div class="visit-grid" id="visit">
+      <div class="visit-card revelar">
+        <p class="visit-asterisco">✳</p>
+        <h3>RESERVE YOUR TABLE</h3>
+        <p class="visit-sub">Thoughtful service.<br>A seat, set for you.</p>
+        <form id="reservaForm">
+          <input type="text" id="rNome" placeholder="Full Name" autocomplete="name" required>
+          <input type="email" id="rEmail" placeholder="Email Address" autocomplete="email" required>
+          <div class="form-linha">
+            <input type="date" id="rData" aria-label="Date" required>
+            <input type="time" id="rHora" aria-label="Time" required>
+          </div>
+          <select id="rConvidados" aria-label="Number of Guests">
+            <option value="1 guest">1 Guest</option>
+            <option value="2 guests" selected>2 Guests</option>
+            <option value="3 guests">3 Guests</option>
+            <option value="4 guests">4 Guests</option>
+            <option value="5+ guests">5+ Guests</option>
+          </select>
+          <button type="submit" class="btn btn-oliva btn-bloco">FIND A TABLE <span>→</span></button>
+          <p class="form-nota">We hold your table for 15 minutes.<br>Please let us know if your plans change.</p>
+          <p class="form-ok" id="reservaOk" hidden></p>
+        </form>
+      </div>
+
+      <div class="visit-card revelar">
+        <p class="visit-asterisco">✳</p>
+        <h3>VISIT US</h3>
+        <p class="visit-sub">Come for the coffee.<br>Stay for the calm.</p>
+        <ul class="visit-info">
+          <li>📍 123 Olive Grove Lane<br>Portland, OR 97202</li>
+          <li>🕐 Mon – Fri&nbsp;&nbsp;7:00 AM – 6:00 PM<br>Sat – Sun&nbsp;&nbsp;8:00 AM – 7:00 PM</li>
+          <li>📞 <a href="tel:+15035552847">(503) 555-2847</a></li>
+          <li>✉️ <a href="mailto:hello@astergrovecafe.com">hello@astergrovecafe.com</a></li>
+        </ul>
+        <div class="mapa" aria-hidden="true"><span>📍</span></div>
+      </div>
+
+      <div class="visit-card revelar" id="journal">
+        <p class="visit-asterisco">✳</p>
+        <h3>OUR COMMUNITY</h3>
+        <p class="visit-sub">Moments shared.<br>Stories that stay.</p>
+        <div class="comunidade">
+          <img src="feat-latte.jpg" alt="Latte art at Aster Grove" loading="lazy">
+          <img src="story.jpg" alt="Inside the café" loading="lazy">
+          <img src="menu-cheesecake.jpg" alt="Olive oil cheesecake" loading="lazy">
+          <img src="feat-croissant.jpg" alt="Almond croissant" loading="lazy">
+        </div>
+        <a class="btn btn-contorno btn-bloco" href="#visit">SHARE YOUR MOMENTS <span>→</span></a>
+        <p class="hashtag">#astergrovecafe</p>
+      </div>
+    </div>
+    <p class="space-frase revelar">ROOTED IN NATURE, MADE FOR YOU.</p>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <p class="rodape-logo">✳ ASTER GROVE CAFÉ</p>
+  <p>Thoughtful coffee. Calming spaces. A daily ritual, elevated.</p>
+  <nav>
+    <a href="#menu">Menu</a><a href="#story">Story</a><a href="#space">Space</a><a href="#journal">Journal</a><a href="#visit">Visit</a>
+  </nav>
+  <p class="rodape-fino">123 Olive Grove Lane, Portland, OR · (503) 555-2847 · hello@astergrovecafe.com<br>© <span id="ano"></span> Aster Grove Café — demo template by Kliq</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
