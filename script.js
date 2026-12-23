@@ -32,66 +32,105 @@
   }
 
   // ===== Xícara 3D: giro controlado pelo movimento horizontal (efeito câmera) =====
+  // Vídeo interpolado para 60fps com quadros-chave a cada 2 quadros: o seek
+  // (scrub) fica contínuo, sem os trancos do vídeo original de 24fps.
   var palco = document.getElementById('heroPalco');
   var video = document.getElementById('cupVideo');
   var barra = document.getElementById('heroBarra');
   var dica = document.getElementById('heroDica');
   if (palco && video) {
+    var FPS = 60;
     var duracao = 0, alvo = 0, atual = 0, pronto = false, mexeu = false;
+    var rodando = false, ultimoInstante = 0, ultimoQuadro = -1, ultimoZoom = -1;
 
-    // baixa como blob para o seek funcionar em qualquer servidor (GitHub Pages incluso)
-    fetch('cup.mp4?v=1')
-      .then(function (r) { return r.blob(); })
+    function marcaPronto() {
+      if (pronto) return;
+      duracao = video.duration || 10;
+      pronto = true;
+      try { video.currentTime = 0.01; } catch (e) {}
+      inicia();
+    }
+
+    // Baixa o vídeo inteiro como blob antes de ativar: com tudo em memória,
+    // cada seek é local e instantâneo em qualquer servidor (GitHub Pages incluso).
+    fetch('cup.mp4?v=2')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
       .then(function (blob) {
         video.src = URL.createObjectURL(blob);
-        video.addEventListener('loadedmetadata', function () {
-          duracao = video.duration || 10; pronto = true; video.currentTime = 0.01;
-        });
+        video.load();
       })
-      .catch(function () {
-        video.src = 'cup.mp4?v=1';
-        video.addEventListener('loadedmetadata', function () {
-          duracao = video.duration || 10; pronto = true;
-        });
-      });
+      .catch(function () { video.src = 'cup.mp4?v=2'; video.load(); });
+    video.addEventListener('loadedmetadata', marcaPronto);
+    video.addEventListener('canplay', marcaPronto);
 
     // direita = 0 (início), esquerda = 1 (fim do giro) — igual ao modelo fotógrafo
     function registraX(clientX) {
       var rect = palco.getBoundingClientRect();
+      if (!rect.width) return;
       var x = (clientX - rect.left) / rect.width;
       alvo = Math.max(0, Math.min(1, 1 - x));
       if (!mexeu) { mexeu = true; if (dica) dica.classList.add('sumiu'); }
+      inicia();
     }
-    palco.addEventListener('pointermove', function (e) { registraX(e.clientX); }, { passive: true });
-    palco.addEventListener('mousemove', function (e) { registraX(e.clientX); }, { passive: true });
+    palco.addEventListener('pointermove', function (e) {
+      // eventos coalescidos: usa a posição mais recente do dedo/mouse,
+      // sem perder movimento entre um quadro e outro
+      var eventos = (e.getCoalescedEvents && e.getCoalescedEvents()) || [];
+      var ultimo = eventos.length ? eventos[eventos.length - 1] : e;
+      registraX(ultimo.clientX);
+    }, { passive: true });
+    palco.addEventListener('pointerdown', function (e) { registraX(e.clientX); }, { passive: true });
     palco.addEventListener('touchstart', function (e) { if (e.touches[0]) registraX(e.touches[0].clientX); }, { passive: true });
     palco.addEventListener('touchmove', function (e) { if (e.touches[0]) registraX(e.touches[0].clientX); }, { passive: true });
     palco.addEventListener('wheel', function (e) {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         alvo = Math.max(0, Math.min(1, alvo + e.deltaX / 900));
         if (!mexeu) { mexeu = true; if (dica) dica.classList.add('sumiu'); }
+        inicia();
       }
     }, { passive: true });
 
-    var ultimoQuadro = -1;
-    function anima() {
-      atual += (alvo - atual) * 0.09; // suavização
+    function inicia() {
+      if (rodando) return;
+      rodando = true;
+      ultimoInstante = 0;
+      requestAnimationFrame(anima);
+    }
+
+    function anima(instante) {
+      // Suavização exponencial baseada no tempo real decorrido (delta time):
+      // o mesmo giro suave em tela de 60Hz, 90Hz ou 120Hz, sem depender do fps.
+      var dt = ultimoInstante ? Math.min(50, instante - ultimoInstante) : 16.7;
+      ultimoInstante = instante;
+      var k = 1 - Math.exp(-dt / 110); // constante de tempo ~110ms
+      atual += (alvo - atual) * k;
+      if (Math.abs(alvo - atual) < 0.00005) atual = alvo;
+
       if (pronto && duracao) {
-        var quadro = Math.round(atual * duracao * 24);
+        // Seek quantizado nos quadros de 60fps: só busca quando muda de quadro
+        // (diferença >= meio quadro), nunca duas vezes para o mesmo quadro.
+        var quadro = Math.round(atual * (duracao - 0.05) * FPS);
         if (quadro !== ultimoQuadro) {
           ultimoQuadro = quadro;
-          var t = Math.min(duracao - 0.05, Math.max(0, atual * duracao));
+          var t = Math.max(0, Math.min(duracao - 0.05, quadro / FPS));
           if (video.fastSeek) { try { video.fastSeek(t); } catch (e) { video.currentTime = t; } }
           else video.currentTime = t;
         }
       }
+
       // leve zoom na xícara ao chegar no fim do giro
       var zoom = 1 + Math.max(0, (atual - 0.72) / 0.28) * 0.16;
-      video.style.transform = 'translateY(10%) scale(' + zoom.toFixed(3) + ')';
-      if (barra) barra.style.width = (atual * 100).toFixed(1) + '%';
-      requestAnimationFrame(anima);
+      if (Math.abs(zoom - ultimoZoom) > 0.0004) {
+        ultimoZoom = zoom;
+        video.style.transform = 'translateY(10%) scale(' + zoom.toFixed(4) + ')';
+      }
+      if (barra) barra.style.width = (atual * 100).toFixed(2) + '%';
+
+      // mantém o rAF ativo enquanto houver movimento; para quando assenta
+      if (atual !== alvo) requestAnimationFrame(anima);
+      else rodando = false;
     }
-    requestAnimationFrame(anima);
+    inicia();
   }
 
   // ===== Filtros do menu =====
